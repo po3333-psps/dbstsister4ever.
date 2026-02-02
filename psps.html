@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Sister 💕</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .screen {
+        display: none;
+        min-height: 100vh;
+        padding: 30px 20px;
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .screen.active {
+        display: flex;
+      }
+
+      /* 🌈 FIRST SCREEN MAGIC */
+      #screen1 {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #c1d9ff);
+        background-size: 400% 400%;
+        animation: gradientMove 8s ease infinite;
+        color: white;
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h1 {
+        font-size: 2.7rem;
+        margin-bottom: 20px;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+      }
+
+      p {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        max-width: 600px;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 40px;
+        background: white;
+        color: #ff6fae;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* 💕 FLOATING HEARTS */
+      .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* SCREEN 2 */
+      #screen2 {
+        background: linear-gradient(135deg, #ffd1dc, #fff);
+        color: #333;
+      }
+
+      /* SCREEN 3 */
+      #screen3 {
+        background: linear-gradient(135deg, #c1d9ff, #ffd1dc);
+        color: #333;
+      }
+
+      .photos {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .photos img {
+        width: 90px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 💖 SCREEN 1 -->
+    <div class="screen active" id="screen1">
+      <h1>💖 For my oldest & best sister in the world 💖</h1>
+      <p>This is just a small message… but it comes from my heart 🤍</p>
+      <button onclick="nextScreen(2)">OPEN 💌</button>
+
+      <!-- Floating hearts -->
+      <span class="heart" style="left: 10%">💕</span>
+      <span class="heart" style="left: 30%; animation-delay: 1s">💖</span>
+      <span class="heart" style="left: 50%; animation-delay: 2s">💗</span>
+      <span class="heart" style="left: 70%; animation-delay: 3s">💞</span>
+      <span class="heart" style="left: 90%; animation-delay: 4s">❤️</span>
+    </div>
+
+    <!-- 🌸 SCREEN 2 -->
+    <div class="screen" id="screen2">
+      <h1>I miss you so much… 🥺</h1>
+      <p>Even when you are far away, you are always close to my heart.</p>
+      <button onclick="nextScreen(3)">NEXT 💖</button>
+    </div>
+
+    <!-- 🌍 SCREEN 3 -->
+    <div class="screen" id="screen3">
+      <h1>Congratulations my sister 🤍</h1>
+
+      <p>
+        I’m so proud of you for going to France 🇫🇷 and starting a beautiful new
+        journey.
+      </p>
+
+      <p>And your baby girl 🤰👶 already has all my love.</p>
+
+      <p>I love you so much. Always and forever 💕</p>
+
+      <div class="photos">
+        <img src="i1.jfif" />
+        <img src="i2.jfif" />
+        <img src="i3.jfif" />
+      </div>
+    </div>
+
+    <script>
+      function nextScreen(n) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("screen" + n).classList.add("active");
+      }
+    </script>
+  </body>
+</html>
